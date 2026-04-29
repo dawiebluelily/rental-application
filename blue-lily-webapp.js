@@ -18,8 +18,10 @@ const affordabilityLabel = document.querySelector("#affordabilityLabel");
 const affordabilityText = document.querySelector("#affordabilityText");
 const affordabilityPercent = document.querySelector("#affordabilityPercent");
 const affordabilityMeter = document.querySelector("#affordabilityMeter");
+const submitButton = document.querySelector("#submitButton");
 
 const storageKey = "blue-lily-rental-application";
+const rentalAdminEmail = "rentaladmin@bluelilysa.co.za";
 let currentStep = 0;
 
 const requiredFields = [
@@ -30,6 +32,8 @@ const requiredFields = [
   "deposit",
   "fullName",
   "idNumber",
+  "dateOfBirth",
+  "nationality",
   "cellphone",
   "email",
   "currentAddress",
@@ -48,6 +52,7 @@ const summaryFields = [
   ["Lease term", "leaseTerm"],
   ["Monthly rental", "rent", "money"],
   ["Applicant", "fullName"],
+  ["ID / passport", "idNumber"],
   ["Cellphone", "cellphone"],
   ["Email", "email"],
   ["Employer", "employer"],
@@ -55,6 +60,52 @@ const summaryFields = [
   ["Documents uploaded", "documents", "documents"],
   ["Consent", "consent", "boolean"]
 ];
+
+function emailBody() {
+  const lines = [
+    "Blue Lily Properties rental application",
+    "",
+    "This application was completed after the applicant viewed the property.",
+    "",
+    "PREMISES",
+    `Address: ${getValue("premisesAddress") || "Not supplied"}`,
+    `Move-in date: ${getValue("moveInDate") || "Not supplied"}`,
+    `Lease term: ${getValue("leaseTerm") || "Not supplied"}`,
+    `Monthly rental: ${money(getValue("rent"))}`,
+    `Deposit available: ${money(getValue("deposit"))}`,
+    `Viewing notes / reference: ${getValue("premisesNotes") || "Not supplied"}`,
+    "",
+    "APPLICANT",
+    `Full name: ${getValue("fullName") || "Not supplied"}`,
+    `ID / passport: ${getValue("idNumber") || "Not supplied"}`,
+    `Date of birth: ${getValue("dateOfBirth") || "Not supplied"}`,
+    `Nationality: ${getValue("nationality") || "Not supplied"}`,
+    `Cellphone: ${getValue("cellphone") || "Not supplied"}`,
+    `Email: ${getValue("email") || "Not supplied"}`,
+    `Marital status: ${getValue("maritalStatus") || "Not supplied"}`,
+    `Current landlord / agent: ${getValue("currentLandlord") || "Not supplied"}`,
+    `Current address: ${getValue("currentAddress") || "Not supplied"}`,
+    `Next of kin: ${getValue("nextOfKin") || "Not supplied"}`,
+    `Next of kin contact: ${getValue("nextOfKinContact") || "Not supplied"}`,
+    "",
+    "EMPLOYMENT AND FINANCIALS",
+    `Employer / business: ${getValue("employer") || "Not supplied"}`,
+    `Occupation: ${getValue("occupation") || "Not supplied"}`,
+    `Net monthly income: ${money(getValue("income"))}`,
+    `Monthly debt payments: ${money(getValue("debt"))}`,
+    `Employment notes: ${getValue("employmentNotes") || "Not supplied"}`,
+    "",
+    "DOCUMENTS",
+    `${uploadedDocsCount()} of ${docFields.length} upload fields selected in the browser.`,
+    "Please attach the selected supporting documents to this email if they are not already attached by your email app.",
+    "",
+    "CONSENT",
+    `Consent accepted: ${getValue("consent") ? "Yes" : "No"}`,
+    `Typed signature: ${getValue("signature") || "Not supplied"}`
+  ];
+
+  return lines.join("\n");
+}
 
 function setStep(step) {
   currentStep = Math.max(0, Math.min(step, screens.length - 1));
@@ -287,6 +338,12 @@ nextButton.addEventListener("click", () => {
 backButton.addEventListener("click", () => setStep(currentStep - 1));
 saveButton.addEventListener("click", () => saveData(true));
 printButton.addEventListener("click", () => window.print());
+submitButton.addEventListener("click", () => {
+  saveData(true);
+  const subject = `Rental application - ${getValue("fullName") || "Applicant"} - ${getValue("premisesAddress") || "Blue Lily property"}`;
+  const url = `mailto:${rentalAdminEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(emailBody())}`;
+  window.location.href = url;
+});
 addOccupantButton.addEventListener("click", () => {
   createOccupant();
   queueSave();

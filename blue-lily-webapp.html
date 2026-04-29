@@ -13,7 +13,7 @@
         <img src="blue-lily-logo.jpg" alt="Blue Lily Properties logo">
         <div class="brand-copy">
           <p>Residential rental application</p>
-          <h1>Apply for your next Blue Lily home</h1>
+          <h1>Apply after viewing the property</h1>
         </div>
       </div>
       <div class="hero-actions">
@@ -65,14 +65,14 @@
       <form id="applicationForm" class="form-card">
         <section class="screen is-active" data-screen="0">
           <div class="screen-title">
-            <p class="section-kicker">Step 01</p>
-            <h2>Property details</h2>
-            <p>Tell Blue Lily which home you are applying for and when you would like to move in.</p>
+          <p class="section-kicker">Step 01</p>
+          <h2>Premises viewed</h2>
+          <p>Complete this once you have viewed the property and want to apply for the residential premises.</p>
           </div>
 
           <div class="field-grid">
             <label class="field full">
-              <span>Property address</span>
+              <span>Address of the premises applied for</span>
               <textarea name="premisesAddress" placeholder="Unit, complex, street, suburb"></textarea>
             </label>
             <label class="field">
@@ -97,8 +97,8 @@
               <input name="deposit" type="number" min="0" inputmode="numeric" placeholder="R 0">
             </label>
             <label class="field full">
-              <span>Message for the agent</span>
-              <textarea name="premisesNotes" placeholder="Viewing times, parking needs, or anything important"></textarea>
+              <span>Viewing notes / property reference</span>
+              <textarea name="premisesNotes" placeholder="Viewing date, agent name, unit reference, parking needs, or anything important"></textarea>
             </label>
           </div>
         </section>
@@ -118,6 +118,14 @@
             <label class="field">
               <span>ID / passport number</span>
               <input name="idNumber" type="text" placeholder="ID or passport">
+            </label>
+            <label class="field">
+              <span>Date of birth</span>
+              <input name="dateOfBirth" type="date">
+            </label>
+            <label class="field">
+              <span>Nationality</span>
+              <input name="nationality" type="text" placeholder="Nationality">
             </label>
             <label class="field">
               <span>Cellphone</span>
@@ -146,6 +154,14 @@
             <label class="field full">
               <span>Current residential address</span>
               <textarea name="currentAddress" placeholder="Where do you currently stay?"></textarea>
+            </label>
+            <label class="field">
+              <span>Next of kin</span>
+              <input name="nextOfKin" type="text" placeholder="Full name">
+            </label>
+            <label class="field">
+              <span>Next of kin contact number</span>
+              <input name="nextOfKinContact" type="tel" placeholder="Contact number">
             </label>
           </div>
         </section>
@@ -195,7 +211,7 @@
             <div>
               <p class="section-kicker">Step 04</p>
               <h2>Household and required uploads</h2>
-              <p>Add occupants and upload the documents needed for screening.</p>
+              <p>Add occupants and upload the supporting documents required by the rental application form.</p>
             </div>
             <button class="secondary-button" id="addOccupant" type="button">Add occupant</button>
           </div>
@@ -205,13 +221,13 @@
           <div class="upload-grid">
             <label class="upload-tile">
               <input name="docId" type="file" accept=".pdf,.jpg,.jpeg,.png">
-              <span>ID / passport</span>
+            <span>Certified ID / passport copy</span>
               <strong>Upload file</strong>
               <small data-file-name="docId">PDF, JPG or PNG</small>
             </label>
             <label class="upload-tile">
               <input name="docBank" type="file" accept=".pdf,.jpg,.jpeg,.png" multiple>
-              <span>3 months bank statements</span>
+            <span>Latest 3 months bank statements</span>
               <strong>Upload files</strong>
               <small data-file-name="docBank">PDF, JPG or PNG</small>
             </label>
@@ -229,13 +245,13 @@
             </label>
             <label class="upload-tile">
               <input name="docEmployment" type="file" accept=".pdf,.jpg,.jpeg,.png">
-              <span>Employment confirmation</span>
+            <span>Employment confirmation / contract</span>
               <strong>Upload file</strong>
               <small data-file-name="docEmployment">PDF, JPG or PNG</small>
             </label>
             <label class="upload-tile">
               <input name="docMarriage" type="file" accept=".pdf,.jpg,.jpeg,.png">
-              <span>Marriage / ANC, if applicable</span>
+            <span>Marriage certificate / ANC, if applicable</span>
               <strong>Upload file</strong>
               <small data-file-name="docMarriage">Optional where not applicable</small>
             </label>
@@ -246,7 +262,7 @@
           <div class="screen-title">
             <p class="section-kicker">Step 05</p>
             <h2>Review and consent</h2>
-            <p>Check the summary, confirm consent, then save or print the application.</p>
+            <p>Check the summary, confirm consent, then submit the application to Blue Lily rental admin.</p>
           </div>
 
           <div class="review-grid">
@@ -265,6 +281,8 @@
                 <span>Typed signature</span>
                 <input name="signature" type="text" placeholder="Type full name">
               </label>
+              <button class="submit-button" id="submitButton" type="button">Submit to rental admin</button>
+              <small class="submit-note">This opens an addressed email to rentaladmin@bluelilysa.co.za. Attach the uploaded documents before sending if your email app does not attach them automatically.</small>
             </article>
           </div>
         </section>

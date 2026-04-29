@@ -103,7 +103,8 @@ button {
 
 .hero-actions button,
 .primary-button,
-.secondary-button {
+.secondary-button,
+.submit-button {
   min-height: 44px;
   border: 1px solid transparent;
   padding: 0 16px;
@@ -521,6 +522,20 @@ input[type="checkbox"] {
   color: var(--navy);
   background: #fff;
   border-color: var(--line);
+}
+
+.submit-button {
+  width: 100%;
+  margin-top: 14px;
+  color: #fff;
+  background: var(--green);
+}
+
+.submit-note {
+  display: block;
+  margin-top: 10px;
+  color: var(--muted);
+  line-height: 1.45;
 }
 
 @media (max-width: 900px) {
