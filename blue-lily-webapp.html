@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blue Lily Properties | Rental Application</title>
+  <link rel="stylesheet" href="blue-lily-webapp.css">
+</head>
+<body>
+  <main class="app">
+    <header class="brand-hero">
+      <div class="brand-strip">
+        <img src="blue-lily-logo.jpg" alt="Blue Lily Properties logo">
+        <div class="brand-copy">
+          <p>Residential rental application</p>
+          <h1>Apply for your next Blue Lily home</h1>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <button id="saveButton" type="button">Save progress</button>
+        <button id="printButton" type="button">Print / PDF</button>
+      </div>
+    </header>
+
+    <section class="status-deck" aria-label="Application status">
+      <article>
+        <span>Completion</span>
+        <strong id="score">0%</strong>
+        <div class="mini-meter"><i id="progressBar"></i></div>
+      </article>
+      <article>
+        <span>Documents</span>
+        <strong id="docScore">0/6</strong>
+        <p id="docHint">Upload the required docs.</p>
+      </article>
+      <article>
+        <span>Affordability</span>
+        <strong id="affordabilityLabel">Pending</strong>
+        <p id="affordabilityText">Add rent and income.</p>
+      </article>
+    </section>
+
+    <section class="workspace">
+      <aside class="journey-card">
+        <p class="section-kicker">Application steps</p>
+        <nav class="steps" aria-label="Form steps">
+          <button class="step is-active" data-step="0" type="button"><span>01</span> Property</button>
+          <button class="step" data-step="1" type="button"><span>02</span> Applicant</button>
+          <button class="step" data-step="2" type="button"><span>03</span> Financials</button>
+          <button class="step" data-step="3" type="button"><span>04</span> Uploads</button>
+          <button class="step" data-step="4" type="button"><span>05</span> Submit</button>
+        </nav>
+
+        <div class="help-card">
+          <p>Need before you submit</p>
+          <ul>
+            <li>ID or passport</li>
+            <li>3 months bank statements</li>
+            <li>Latest payslips</li>
+            <li>Proof of address</li>
+          </ul>
+        </div>
+      </aside>
+
+      <form id="applicationForm" class="form-card">
+        <section class="screen is-active" data-screen="0">
+          <div class="screen-title">
+            <p class="section-kicker">Step 01</p>
+            <h2>Property details</h2>
+            <p>Tell Blue Lily which home you are applying for and when you would like to move in.</p>
+          </div>
+
+          <div class="field-grid">
+            <label class="field full">
+              <span>Property address</span>
+              <textarea name="premisesAddress" placeholder="Unit, complex, street, suburb"></textarea>
+            </label>
+            <label class="field">
+              <span>Desired occupation date</span>
+              <input name="moveInDate" type="date">
+            </label>
+            <label class="field">
+              <span>Lease term</span>
+              <select name="leaseTerm">
+                <option value="">Select term</option>
+                <option>6 months</option>
+                <option>12 months</option>
+                <option>24 months</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Monthly rental</span>
+              <input name="rent" type="number" min="0" inputmode="numeric" placeholder="R 0">
+            </label>
+            <label class="field">
+              <span>Deposit available</span>
+              <input name="deposit" type="number" min="0" inputmode="numeric" placeholder="R 0">
+            </label>
+            <label class="field full">
+              <span>Message for the agent</span>
+              <textarea name="premisesNotes" placeholder="Viewing times, parking needs, or anything important"></textarea>
+            </label>
+          </div>
+        </section>
+
+        <section class="screen" data-screen="1">
+          <div class="screen-title">
+            <p class="section-kicker">Step 02</p>
+            <h2>Applicant details</h2>
+            <p>Contact, identity, and current residence details for the main applicant.</p>
+          </div>
+
+          <div class="field-grid">
+            <label class="field">
+              <span>Full name</span>
+              <input name="fullName" type="text" placeholder="Full legal name">
+            </label>
+            <label class="field">
+              <span>ID / passport number</span>
+              <input name="idNumber" type="text" placeholder="ID or passport">
+            </label>
+            <label class="field">
+              <span>Cellphone</span>
+              <input name="cellphone" type="tel" placeholder="Mobile number">
+            </label>
+            <label class="field">
+              <span>Email address</span>
+              <input name="email" type="email" placeholder="name@example.com">
+            </label>
+            <label class="field">
+              <span>Marital status</span>
+              <select name="maritalStatus">
+                <option value="">Select status</option>
+                <option>Single</option>
+                <option>Married in community of property</option>
+                <option>Married ANC</option>
+                <option>Married with accrual</option>
+                <option>Divorced</option>
+                <option>Widowed</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Current landlord / agent</span>
+              <input name="currentLandlord" type="text" placeholder="Name and contact">
+            </label>
+            <label class="field full">
+              <span>Current residential address</span>
+              <textarea name="currentAddress" placeholder="Where do you currently stay?"></textarea>
+            </label>
+          </div>
+        </section>
+
+        <section class="screen" data-screen="2">
+          <div class="screen-title">
+            <p class="section-kicker">Step 03</p>
+            <h2>Financial profile</h2>
+            <p>The affordability guide updates automatically as you enter the figures.</p>
+          </div>
+
+          <div class="split-panel">
+            <div class="field-grid">
+              <label class="field">
+                <span>Employer / business</span>
+                <input name="employer" type="text" placeholder="Company or business">
+              </label>
+              <label class="field">
+                <span>Occupation</span>
+                <input name="occupation" type="text" placeholder="Role or trade">
+              </label>
+              <label class="field">
+                <span>Net monthly income</span>
+                <input name="income" type="number" min="0" inputmode="numeric" placeholder="R 0">
+              </label>
+              <label class="field">
+                <span>Monthly debt payments</span>
+                <input name="debt" type="number" min="0" inputmode="numeric" placeholder="R 0">
+              </label>
+              <label class="field full">
+                <span>Employment notes</span>
+                <textarea name="employmentNotes" placeholder="Commission, self-employed, contract work, second income"></textarea>
+              </label>
+            </div>
+
+            <div class="affordability-card">
+              <p class="section-kicker">Affordability guide</p>
+              <strong id="affordabilityPercent">--</strong>
+              <div class="large-meter"><i id="affordabilityMeter"></i></div>
+              <small>This is a quick guide only. Blue Lily will still verify the full application.</small>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen" data-screen="3">
+          <div class="screen-title with-action">
+            <div>
+              <p class="section-kicker">Step 04</p>
+              <h2>Household and required uploads</h2>
+              <p>Add occupants and upload the documents needed for screening.</p>
+            </div>
+            <button class="secondary-button" id="addOccupant" type="button">Add occupant</button>
+          </div>
+
+          <div id="occupants" class="occupants"></div>
+
+          <div class="upload-grid">
+            <label class="upload-tile">
+              <input name="docId" type="file" accept=".pdf,.jpg,.jpeg,.png">
+              <span>ID / passport</span>
+              <strong>Upload file</strong>
+              <small data-file-name="docId">PDF, JPG or PNG</small>
+            </label>
+            <label class="upload-tile">
+              <input name="docBank" type="file" accept=".pdf,.jpg,.jpeg,.png" multiple>
+              <span>3 months bank statements</span>
+              <strong>Upload files</strong>
+              <small data-file-name="docBank">PDF, JPG or PNG</small>
+            </label>
+            <label class="upload-tile">
+              <input name="docPayslip" type="file" accept=".pdf,.jpg,.jpeg,.png" multiple>
+              <span>Latest payslips</span>
+              <strong>Upload files</strong>
+              <small data-file-name="docPayslip">PDF, JPG or PNG</small>
+            </label>
+            <label class="upload-tile">
+              <input name="docAddress" type="file" accept=".pdf,.jpg,.jpeg,.png">
+              <span>Proof of address</span>
+              <strong>Upload file</strong>
+              <small data-file-name="docAddress">PDF, JPG or PNG</small>
+            </label>
+            <label class="upload-tile">
+              <input name="docEmployment" type="file" accept=".pdf,.jpg,.jpeg,.png">
+              <span>Employment confirmation</span>
+              <strong>Upload file</strong>
+              <small data-file-name="docEmployment">PDF, JPG or PNG</small>
+            </label>
+            <label class="upload-tile">
+              <input name="docMarriage" type="file" accept=".pdf,.jpg,.jpeg,.png">
+              <span>Marriage / ANC, if applicable</span>
+              <strong>Upload file</strong>
+              <small data-file-name="docMarriage">Optional where not applicable</small>
+            </label>
+          </div>
+        </section>
+
+        <section class="screen" data-screen="4">
+          <div class="screen-title">
+            <p class="section-kicker">Step 05</p>
+            <h2>Review and consent</h2>
+            <p>Check the summary, confirm consent, then save or print the application.</p>
+          </div>
+
+          <div class="review-grid">
+            <article class="summary-card">
+              <h3>Application summary</h3>
+              <dl id="summaryList"></dl>
+            </article>
+            <article class="summary-card">
+              <h3>Consent</h3>
+              <p>I confirm that the information supplied is true and complete. I authorise Blue Lily Properties to verify my application details, uploaded documents, employment, rental history, and credit profile for rental screening purposes.</p>
+              <label class="consent-line">
+                <input name="consent" type="checkbox">
+                <span>I accept and consent to verification.</span>
+              </label>
+              <label class="field">
+                <span>Typed signature</span>
+                <input name="signature" type="text" placeholder="Type full name">
+              </label>
+            </article>
+          </div>
+        </section>
+
+        <div class="nav-actions">
+          <button class="secondary-button" id="backButton" type="button">Back</button>
+          <p id="saveState">Autosave ready</p>
+          <button class="primary-button" id="nextButton" type="button">Next step</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <template id="occupantTemplate">
+    <article class="occupant-card">
+      <label>
+        <span>Name</span>
+        <input data-occupant="name" type="text" placeholder="Occupant name">
+      </label>
+      <label>
+        <span>Relationship</span>
+        <input data-occupant="relationship" type="text" placeholder="Relationship">
+      </label>
+      <label>
+        <span>Age</span>
+        <input data-occupant="age" type="number" min="0" placeholder="0">
+      </label>
+      <button class="remove-occupant" type="button" title="Remove occupant">Remove</button>
+    </article>
+  </template>
+
+  <script src="blue-lily-webapp.js"></script>
+</body>
+</html>
